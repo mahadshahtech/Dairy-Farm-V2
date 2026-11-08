@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dairyfarm
+          POSTGRES_PASSWORD: dairyfarm_ci
+          POSTGRES_DB: dairyfarm_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dairyfarm -d dairyfarm_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://dairyfarm:dairyfarm_ci@127.0.0.1:5432/dairyfarm_ci
+      JWT_ACCESS_SECRET: ci_access_secret_dairyfarm_phase12_32chars_xx
+      JWT_REFRESH_SECRET: ci_refresh_secret_dairyfarm_phase12_32chars_yy
+      DEV_EXPOSE_RESET_TOKEN: "true"
+      LOG_LEVEL: silent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run db:migrate
+      - run: npm test -- --run
+
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Unit tests + debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon
+        env:
+          GRADLE_OPTS: -Xmx4096m
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Block committed secrets / keystores
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -E '\.(jks|keystore)$|keystore\.properties$|\.env$'; then
+            echo "Forbidden secret-like files are tracked in git"
+            exit 1
+          fi
+          if git grep -nE 'BEGIN (RSA |OPENSSH )?PRIVATE KEY' -- ':!**/node_modules/**' ':!**/*.md' 2>/dev/null; then
+            echo "Private key material found in tracked files"
+            exit 1
+          fi
+          echo "Secret scan heuristics passed"

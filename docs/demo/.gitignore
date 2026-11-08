@@ -1,0 +1,11 @@
+# Large binary handoff copy — rebuild from android/ if needed
+*.apk
+device-screen.png
+after-login.png
+cattle-after-sync.png
+welcome.png
+format-*.png
+ui-dump.xml
+ui-format-*.xml
+*.out.txt
+df_*.bin

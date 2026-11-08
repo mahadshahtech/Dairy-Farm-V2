@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DairyFarm</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_milk">Milk</string>
+    <string name="nav_expenses">Expenses</string>
+    <string name="nav_cattle">Cattle</string>
+    <string name="nav_more">More</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_logout">Log out</string>
+    <string name="shell_phase_title">Coming in a later phase</string>
+    <string name="shell_phase_body">This module is intentionally deferred. Authentication and your farm identity are live.</string>
+
+    <string name="more_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="more_hub_title">More</string>
+    <string name="more_hub_subtitle">Finance, reports, care, team, closing, settings, and sync.</string>
+
+    <string name="home_greeting">Good day, %1$s!</string>
+    <string name="home_greeting_morning">Good morning, %1$s!</string>
+    <string name="home_greeting_afternoon">Good afternoon, %1$s!</string>
+    <string name="home_greeting_evening">Good evening, %1$s!</string>
+    <string name="home_role_line">Role: %1$s</string>
+    <string name="home_offline_banner">You are offline</string>
+    <string name="home_offline_hint">Local entries stay on this device until sync succeeds. Server-dependent actions will not show success offline.</string>
+    <string name="home_sync_status">Synchronization</string>
+    <string name="home_sync_now">Sync now</string>
+    <string name="home_retry">Retry</string>
+    <string name="home_loading">Loading…</string>
+    <string name="home_section_today">Today</string>
+    <string name="home_section_finance">Finances</string>
+    <string name="home_section_herd">Herd &amp; alerts</string>
+    <string name="home_section_quick">Quick actions</string>
+    <string name="home_metric_production">Milk produced</string>
+    <string name="home_metric_litres_sold">Litres sold</string>
+    <string name="home_metric_revenue">Revenue</string>
+    <string name="home_metric_expenses">Expenses</string>
+    <string name="home_metric_outstanding">Outstanding balances</string>
+    <string name="home_metric_month_profit">This month profit</string>
+    <string name="home_metric_cattle">Active cattle</string>
+    <string name="home_metric_alerts">Open alerts</string>
+    <string name="home_view_alerts">View alerts</string>
+    <string name="home_action_production">Add Milk</string>
+    <string name="home_action_sale">New Sale</string>
+    <string name="home_action_payment">Customers / payments</string>
+    <string name="home_action_expense">Add Expense</string>
+    <string name="home_action_cattle">Add Cattle</string>
+    <string name="home_action_alerts">Smart alerts</string>
+    <string name="home_empty_metrics">No production or sales recorded today yet.</string>
+    <string name="home_empty_finance">Financial totals appear after sales and expenses are recorded.</string>
+    <string name="home_hero_cd">Golden hour dairy farm illustration</string>
+    <string name="home_profit_trend_empty">No 7-day trend yet</string>
+
+    <string name="settings_farm_title">Farm settings</string>
+    <string name="settings_farm_subtitle">Display name, contact, timezone, and currency. Theme stays on this device.</string>
+    <string name="settings_farm_readonly">You can view settings but need Owner or settingsFarm permission to edit.</string>
+    <string name="settings_farm_name">Farm display name</string>
+    <string name="settings_farm_address">Address</string>
+    <string name="settings_farm_timezone">Timezone (IANA)</string>
+    <string name="settings_farm_currency">Currency code</string>
+    <string name="settings_farm_volume">Volume unit</string>
+    <string name="settings_farm_rate">Default milk rate</string>
+    <string name="settings_farm_phone">Contact phone</string>
+    <string name="settings_farm_email">Contact email</string>
+    <string name="settings_farm_save">Save farm settings</string>
+    <string name="settings_farm_saved">Settings saved on the server.</string>
+
+    <string name="sync_period_closed_hint">This month is closed. Ask the Owner to reopen before resubmitting. The local entry stays in Needs attention.</string>
+    <string name="sync_error_period_closed">Closed period</string>
+</resources>

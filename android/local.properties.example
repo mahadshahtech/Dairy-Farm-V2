@@ -1,0 +1,13 @@
+# Copy relevant keys into android/local.properties (already used by the Android SDK; gitignored).
+# Do NOT put production secrets here.
+
+## SDK (Android Studio usually writes this)
+# sdk.dir=C\:\\Users\\YOU\\AppData\\Local\\Android\\Sdk
+
+## Debug API base for a physical phone on the same Wi-Fi as the PC.
+## Emulator default (if omitted): http://10.0.2.2:3010/
+# dairyfarm.apiBaseUrl=http://192.168.100.108:3010/
+
+## Or pass at build time (preferred for one-off installs):
+##   .\gradlew.bat :app:assembleDebug -PapiBaseUrl=http://192.168.x.x:3010/
+## Or set env DAIRYFARM_API_BASE_URL before gradle.

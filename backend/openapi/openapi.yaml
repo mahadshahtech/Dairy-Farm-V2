@@ -1,0 +1,153 @@
+openapi: 3.0.3
+info:
+  title: DairyFarm API
+  version: 0.14.0
+  description: |
+    Shared Fastify/PostgreSQL API for Android (offline sync) and browser/PWA clients.
+
+    **Auth clients**
+    - Android: `Authorization: Bearer` access JWT with audience `dairyfarm-android`.
+    - Web: same Bearer header **or** HttpOnly cookies (`df_access`, `df_refresh`) with
+      audience `dairyfarm-web`. Cookie mutations require `X-CSRF-Token` matching `df_csrf`.
+
+    **Date/time:** calendar dates are farm-local (`YYYY-MM-DD`) unless noted ISO timestamps.
+    **Pagination:** list endpoints use query `limit` / cursor or page params as documented per route.
+    **Permissions:** enforced server-side via membership role + JSON permission flags.
+servers:
+  - url: http://127.0.0.1:3010
+    description: Local development
+tags:
+  - name: Auth
+  - name: Me
+  - name: Sync
+  - name: RESTWrites
+  - name: Team
+  - name: Reports
+  - name: MonthClosing
+paths:
+  /health:
+    get:
+      summary: Liveness/readiness style health with DB check
+      responses:
+        "200":
+          description: OK
+  /v1/auth/login:
+    post:
+      tags: [Auth]
+      summary: Login (Android or web)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identifier, password]
+              properties:
+                identifier: { type: string }
+                password: { type: string, format: password }
+                membershipId: { type: string, format: uuid, description: Optional farm selection }
+                client: { type: string, enum: [android, web] }
+                cookieSession: { type: boolean }
+      responses:
+        "200":
+          description: Session issued
+          headers:
+            Set-Cookie:
+              schema: { type: string }
+              description: Present when cookieSession/web
+  /v1/auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Rotate refresh token (body or df_refresh cookie)
+      responses:
+        "200":
+          description: New session
+  /v1/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Revoke refresh token; clears web cookies when applicable
+      responses:
+        "204":
+          description: Logged out
+  /v1/auth/switch-farm:
+    post:
+      tags: [Auth]
+      summary: Switch active farm (membership verified server-side)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [membershipId]
+              properties:
+                membershipId: { type: string, format: uuid }
+                client: { type: string, enum: [android, web] }
+                cookieSession: { type: boolean }
+      responses:
+        "200":
+          description: New session for selected membership
+        "401":
+          description: Membership not active for user
+  /v1/auth/forgot-password:
+    post:
+      tags: [Auth]
+      summary: Issue password reset token (never returned unless DEV_EXPOSE_RESET_TOKEN)
+      responses:
+        "200":
+          description: Generic acknowledgement
+  /v1/me:
+    get:
+      tags: [Me]
+      security: [{ bearerAuth: [] }]
+      summary: Current user, farm, membership
+      responses:
+        "200":
+          description: Session context
+  /v1/me/memberships:
+    get:
+      tags: [Me]
+      security: [{ bearerAuth: [] }]
+      summary: List ACTIVE memberships for farm switcher
+      responses:
+        "200":
+          description: Membership list
+  /v1/sync/push:
+    post:
+      tags: [Sync]
+      security: [{ bearerAuth: [] }]
+      summary: Offline sync batch (Android primary)
+      responses:
+        "200":
+          description: Per-operation results
+  /v1/customers:
+    post:
+      tags: [RESTWrites]
+      security: [{ bearerAuth: [] }]
+      summary: Create/upsert customer (delegates to sync)
+      description: |
+        Body `{ id?, operationId?, expectedVersion?, payload }` → SyncService.push entityType=customer.
+        Same pattern for milk-sales, payments, expenses, cattle, inventory, care entities.
+      responses:
+        "200":
+          description: applied or duplicate
+        "409":
+          description: conflict / period_closed
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    SyncOpResult:
+      type: object
+      properties:
+        operationId: { type: string, format: uuid }
+        status: { type: string, enum: [applied, duplicate, conflict, rejected] }
+        entityType: { type: string }
+        entityId: { type: string, format: uuid }
+        version: { type: integer }
+        code: { type: string }
+        message: { type: string }

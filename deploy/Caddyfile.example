@@ -1,0 +1,50 @@
+# Same-origin production surface (recommended for cookie web auth + Android API).
+# Replace example.com with the owned domain after purchase/DNS approval.
+
+app.example.com {
+	encode gzip
+
+	# SPA / PWA static assets from Vite build
+	root * /var/www/dairyfarm-web
+	try_files {path} /index.html
+	file_server
+
+	# API under same host → browser cookies stay first-party
+	handle /v1/* {
+		reverse_proxy 127.0.0.1:3010
+	}
+	handle /live {
+		reverse_proxy 127.0.0.1:3010
+	}
+	handle /ready {
+		reverse_proxy 127.0.0.1:3010
+	}
+	handle /health {
+		reverse_proxy 127.0.0.1:3010
+	}
+}
+
+# Optional dedicated API hostname (Android can use either)
+api.example.com {
+	reverse_proxy 127.0.0.1:3010
+}
+
+# Staging sibling (separate VPS or separate Caddy site + separate API process/DB)
+staging.example.com {
+	encode gzip
+	root * /var/www/dairyfarm-web-staging
+	try_files {path} /index.html
+	file_server
+	handle /v1/* {
+		reverse_proxy 127.0.0.1:3011
+	}
+	handle /health {
+		reverse_proxy 127.0.0.1:3011
+	}
+	handle /live {
+		reverse_proxy 127.0.0.1:3011
+	}
+	handle /ready {
+		reverse_proxy 127.0.0.1:3011
+	}
+}

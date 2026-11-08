@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Georgia", ui-serif, serif;
+
+  --color-forest: #1b4332;
+  --color-leaf: #2d6a4f;
+  --color-sage: #52796f;
+  --color-mint: #d8f3dc;
+  --color-soft-sage: #e8f5e9;
+  --color-cream: #f7f4ef;
+  --color-charcoal: #1b1f1c;
+  --color-muted: #4b5563;
+  --color-outline: #e5e1d8;
+  --color-milk: #4c8bf5;
+  --color-coral: #e76f51;
+  --color-amber: #f4a261;
+  --color-profit: #2f9e44;
+  --color-surface: #ffffff;
+  --color-night: #121a14;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    min-height: 100dvh;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgb(216 243 220 / 0.7), transparent 55%),
+      radial-gradient(900px 500px at 100% 0%, rgb(232 245 233 / 0.55), transparent 50%),
+      var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Prefer 16px inputs on iOS to avoid focus zoom. */
+  input,
+  select,
+  textarea,
+  button {
+    font-size: 16px;
+  }
+
+  @media (min-width: 640px) {
+    input,
+    select,
+    textarea,
+    button {
+      font-size: inherit;
+    }
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-leaf);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .pt-safe {
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+  }
+
+  .touch-target {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+}

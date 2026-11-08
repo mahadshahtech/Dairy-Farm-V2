@@ -1,0 +1,41 @@
+# Render Blueprint — FREE staging only.
+# Do not add paid instance types, disks, or Render Postgres (30-day free expiry).
+# Database: Neon Free (set DATABASE_URL in the dashboard; never commit it).
+
+services:
+  - type: web
+    name: dairyfarm-staging
+    runtime: docker
+    plan: free
+    healthCheckPath: /live
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEV_EXPOSE_RESET_TOKEN
+        value: "false"
+      - key: ALLOW_PUBLIC_REGISTRATION
+        value: "false"
+      - key: EMAIL_PROVIDER
+        value: none
+      - key: CORS_ORIGINS
+        value: ""
+      - key: WEB_STATIC_ROOT
+        value: /app/public
+      - key: UPLOAD_ROOT
+        value: /app/uploads
+      - key: DB_POOL_MAX
+        value: "5"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true

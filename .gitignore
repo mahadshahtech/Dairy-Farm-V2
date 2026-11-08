@@ -1,0 +1,83 @@
+# Environment & secrets (real credentials — never commit)
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.example.*
+.env.local
+.env.production
+.env.demo
+backend/.env
+backend/.local-staging-13e1/
+backend/.local-staging-13f2/
+backend/.local-staging*/
+backend/uploads-staging-13e1/
+backend/uploads-staging-13f2/
+backend/uploads-staging*/
+**/DATABASE_URL.txt
+**/STAGING_LOGIN.json
+**/render-env.checklist.txt
+**/seed-once.mts
+**/local.properties
+**/keystore.properties
+**/*.jks
+**/*.keystore
+android/app/release/
+# Never commit demo login cards (password material)
+docs/demo/DEMO_LOGIN.json
+docs/demo/DEMO_LOGIN.local.md
+
+# Uploads & backups (never commit farm media or dumps)
+backend/uploads/
+backups/
+*.sql.gz
+*.dump
+*.bak
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+backend/drizzle/meta/_journal.json.bak
+
+# Android / Gradle
+android/.gradle/
+android/**/build/
+android/**/.cxx/
+android/captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+.idea/
+*.iml
+.DS_Store
+*.log
+
+# OS / editor
+Thumbs.db
+.vscode/
+*.swp
+
+# Test / temp
+tmp/
+temp/
+*.tmp
+backend/tmp_*.mts
+backend/tmp_*.ts
+backend/tmp_*.js
+web/test-results/
+web/playwright-report/
+web/blob-report/
+
+# Extracted APK / binary visual-approval artifacts (never commit)
+docs/visual-approval/**/apk_check/
+docs/visual-approval/**/apkchk/
+docs/visual-approval/**/unzip/
+**/*.dex
+**/classes.dex
+
+# Entire extracted APK / visual binary dumps
+docs/visual-approval/

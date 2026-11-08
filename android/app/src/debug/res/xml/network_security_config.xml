@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DEBUG builds only (src/debug).
+  Cleartext HTTP allowed so a physical phone can reach the Windows LAN API
+  (e.g. http://192.168.x.x:3010/). Production/release must never use this file.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

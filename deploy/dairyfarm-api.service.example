@@ -1,0 +1,18 @@
+[Unit]
+Description=DairyFarm Fastify API
+After=network.target
+
+[Service]
+Type=simple
+User=dairyfarm
+WorkingDirectory=/opt/dairyfarm/backend
+EnvironmentFile=/opt/dairyfarm/backend/.env
+ExecStart=/usr/bin/node dist/index.js
+Restart=on-failure
+RestartSec=5
+# Harden lightly
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
