@@ -16,10 +16,11 @@
 | Clone URL | https://github.com/mahadshahtech/Dairy-Farm-V2.git |
 | Visibility | **PRIVATE** (verified via `gh repo view`) |
 | Branch | `main` |
-| Commit SHA | `ac700f6ea378c8132e4bf9a838a16de97c1e6dd1` |
-| Commit URL | https://github.com/mahadshahtech/Dairy-Farm-V2/commit/ac700f6ea378c8132e4bf9a838a16de97c1e6dd1 |
-| Push result | **PASS** — `main -> main` (new branch; remote was empty; no force-push) |
-| Working tree | Clean — `main...origin/main` |
+| Initial source commit SHA | `ac700f6ea378c8132e4bf9a838a16de97c1e6dd1` |
+| Initial commit URL | https://github.com/mahadshahtech/Dairy-Farm-V2/commit/ac700f6ea378c8132e4bf9a838a16de97c1e6dd1 |
+| HEAD (includes this report) | `3c2275b8f995f8874e64c23ddaf308837501ed6f` |
+| Push result | **PASS** — `main -> main` (remote was empty; no force-push) |
+| Working tree | Clean after report push — `main...origin/main` |
 
 ---
 
