@@ -18,9 +18,9 @@
 | Branch | `main` |
 | Initial source commit SHA | `ac700f6ea378c8132e4bf9a838a16de97c1e6dd1` |
 | Initial commit URL | https://github.com/mahadshahtech/Dairy-Farm-V2/commit/ac700f6ea378c8132e4bf9a838a16de97c1e6dd1 |
-| HEAD (includes this report) | `3c2275b8f995f8874e64c23ddaf308837501ed6f` |
 | Push result | **PASS** — `main -> main` (remote was empty; no force-push) |
-| Working tree | Clean after report push — `main...origin/main` |
+| Tip of `main` after docs follow-ups | See `git rev-parse origin/main` / GitHub commits page |
+| Working tree | Synced with `origin/main` after push |
 
 ---
 
