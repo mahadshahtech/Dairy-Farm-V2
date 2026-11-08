@@ -1,8 +1,8 @@
 # DairyFarm V2 — Production Readiness Checklist
 
-**Date:** 2026-11-08 (Phase 13F.2 resume)  
+**Date:** 2026-11-08 (Phase 13F.2 Render attempt)  
 **Overall (unrestricted production):** **NOT APPROVED**  
-**Overall (Android demo / conditional pilot):** **CONDITIONAL** — **13F.2 PARTIAL** (Neon Free staging seeded; Render Free blocked on missing Git source); **13E.1 BLOCKED**; B-HOST still **BLOCKED** for production.
+**Overall (Android demo / conditional pilot):** **CONDITIONAL** — **13F.2 PARTIAL** (Neon Free OK; GitHub private OK; Render Free create **402 payment required**); **13E.1 BLOCKED**; B-HOST still **BLOCKED**.
 
 Legend: **PASS** | **PARTIAL** | **FAIL** | **NOT TESTED** | **N/A** | **BLOCKED**
 
@@ -17,7 +17,7 @@ Legend: **PASS** | **PARTIAL** | **FAIL** | **NOT TESTED** | **N/A** | **BLOCKED
 | B-CI-LOCAL | Backend + Android local checks | **PASS** | Backend Vitest 22 files / 98 tests exit 0; Android `assembleDebug` SUCCESS; unit tests 71 failures=0 | Keep green on each phase | Engineering | `npm test -- --run` and `:app:testDebugUnitTest :app:assembleDebug` exit 0 |
 | B-CI-REMOTE | GitHub Actions on remote | **NOT TESTED** | `.github/workflows/ci.yml` present; workspace has **no `.git`** → cannot query Actions runs | Initialize/push git remote or run Actions from a clone that has remotes | Operator / git hosting | At least one green workflow run URL recorded |
 | B-SIGN (L-08) | Signed release + prod HTTPS E2E | **PARTIAL** | 13E signed APK/AAB verified; 13E.1 prepared isolated staging API + synthetic farm; **device empty on adb**; **Quick Tunnel API timed out** — HTTPS hardware E2E **BLOCKED** | Connect Vivo V2109; restore reachable free HTTPS tunnel or trusted TLS; rebuild release with staging URL; run E2E | Operator + Engineering | Signed APK installs; login+sync on HTTPS; core paths PASS on hardware |
-| B-HOST | Stable production hosting / TLS | **BLOCKED** | 13F.2 PARTIAL: Neon `dairyfarm-v2-staging-13f2` Free seeded; Render Free **blocked** (no git repo / GitHub 403 create) | Owner creates private GitHub repo + push (or grant token scopes); resume Render Free deploy | Owner approval | Public HTTPS `/health` 200 on stable hostname |
+| B-HOST | Stable production hosting / TLS | **BLOCKED** | Neon Free staging live; GitHub private source ready; Render `create_web_service` **402** (payment method required for Free) | Owner authorizes Render billing exception **or** alternate no-card host | Owner approval | Public HTTPS `/health` 200 on stable hostname |
 | B-WEB-API | Browser-ready API (auth/CORS/REST) | **PASS** | Phase 13B: web JWT audience, cookies+CSRF, memberships/switch-farm, REST sync façades, OpenAPI | — | Engineering (13B done) | See `PHASE_13B_WEB_BACKEND_READINESS_REPORT.md` |
 | B-WEB | Responsive web app | **PASS** | Phase 13C `web/` React app; E2E + modules | Keep green; expand deep mutation e2e as needed | Engineering (13C done) | See `PHASE_13C_WEB_APPLICATION_REPORT.md` |
 | B-PWA | iPhone-capable PWA | **PARTIAL** | Manifest/SW/icons/mobile UX/offline honesty; Chromium e2e PASS; **physical iPhone Safari NOT TESTED** | Operator device checklist in 13D report | Engineering + operator | Safari A2HS + online critical paths on real iPhone |
@@ -192,14 +192,12 @@ Signed E2E, Play, privacy publication, and hosting purchase remain **not complet
 - [x] Confirmed $0 long-term **not** safe for live farm production  
 
 ### 13F.2
-- [x] Neon + Render Cursor integrations authenticated (`plan: free` on Neon org)  
-- [x] Same-origin static UI + `Dockerfile` / `render.yaml`  
-- [x] Neon project `dairyfarm-v2-staging-13f2` created; migrations + synthetic seed **PASS**  
-- [x] Report updated — **PARTIAL** (`PHASE_13F_2_FREE_STAGING_DEPLOYMENT_REPORT.md`)  
-- [ ] Private GitHub repo for this tree (agent create_repository → 403)  
+- [x] Neon + Render integrations authenticated; Neon Free staging seeded  
+- [x] Private GitHub `Dairy-Farm-V2` push (**PASS**)  
+- [x] Render Free create attempted → **402 payment required** (no service created)  
+- [x] Report: `PHASE_13F_2_FREE_STAGING_DEPLOYMENT_REPORT.md` — **PARTIAL**  
+- [ ] Owner decision: Render card exception **or** alternate host  
 - [ ] Render Free web service + HTTPS verify  
-- [ ] Browser E2E against staging  
-- [ ] Signed staging APK (after URL) — preserve prior release copies  
-- [ ] Hardware E2E if ADB device present (else 13E.1 stays BLOCKED)
+- [ ] Browser E2E / signed staging APK / hardware (13E.1)
 
-**Next:** Owner creates a private GitHub repo, pushes this project (keep `.local-staging-13f2/` gitignored), connects it to Render, then authorize resume of Render Free deploy. Do not paste secrets in chat.
+**Next:** Owner must authorize a Render billing-method exception (Free plan still $0 if within limits) **or** choose another no-card host. Do not paste secrets in chat.
